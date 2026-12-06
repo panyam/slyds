@@ -4,12 +4,12 @@ go 1.27.4
 
 require (
 	github.com/PuerkitoBio/goquery v1.12.0
-	github.com/panyam/mcpkit v0.8.25
-	github.com/panyam/mcpkit/ext/auth v0.8.25
-	github.com/panyam/mcpkit/ext/tasks v0.8.25
-	github.com/panyam/mcpkit/ext/ui v0.8.25
-	github.com/panyam/servicekit v0.2.8
-	github.com/panyam/templar v0.1.4
+	github.com/panyam/mcpkit v0.8.26
+	github.com/panyam/mcpkit/ext/auth v0.8.26
+	github.com/panyam/mcpkit/ext/tasks v0.8.26
+	github.com/panyam/mcpkit/ext/ui v0.8.26
+	github.com/panyam/servicekit v0.2.9
+	github.com/panyam/templar v0.1.5
 	github.com/spf13/cobra v1.10.2
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -26,8 +26,8 @@ require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/invopop/jsonschema v0.14.0 // indirect
 	github.com/panyam/gocurrent v0.1.4 // indirect
-	github.com/panyam/goutils v0.1.16 // indirect
-	github.com/panyam/oneauth v0.3.26 // indirect
+	github.com/panyam/goutils v0.1.17 // indirect
+	github.com/panyam/oneauth v0.3.29 // indirect
 	github.com/pb33f/ordered-map/v2 v2.3.1 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect
