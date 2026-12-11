@@ -5,6 +5,7 @@
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS := -X github.com/panyam/slyds/cmd.Version=$(VERSION)
 REPORT_DIR := tests/reports
+CI_GROUPS := test
 
 # Build the slyds binary
 build:
@@ -69,6 +70,15 @@ cover-func:
 	@mkdir -p $(REPORT_DIR)
 	go test -coverprofile=$(REPORT_DIR)/coverage.out ./... -count=1
 	go tool cover -func=$(REPORT_DIR)/coverage.out | sort -k3 -n | head -30
+
+# CI runs these, on GitHub (one group per job in .github/workflows/test.yml) and locally
+# (panyam/ci-actions local-ci). scripts/ci.sh holds the commands.
+.PHONY: ci $(addprefix ci-,$(CI_GROUPS))
+ci:
+	@./scripts/ci.sh all
+
+$(addprefix ci-,$(CI_GROUPS)):
+	@./scripts/ci.sh $(@:ci-%=%)
 
 # Installs local-ci's pre-push hook in this clone. It runs make prepush while CI runs on GitHub,
 # and make ci when the repo's CI_MODE is local.
