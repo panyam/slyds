@@ -1,6 +1,6 @@
 .PHONY: build setup-tools install test clean version examples examples-serve gh-pages \
        demo demo-smoke dev-http dev-sse dev-stdio dev-http-auth dev-sse-auth tunnel \
-       cover cover-html cover-func
+       cover cover-html cover-func hooks prepush
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS := -X github.com/panyam/slyds/cmd.Version=$(VERSION)
@@ -69,6 +69,15 @@ cover-func:
 	@mkdir -p $(REPORT_DIR)
 	go test -coverprofile=$(REPORT_DIR)/coverage.out ./... -count=1
 	go tool cover -func=$(REPORT_DIR)/coverage.out | sort -k3 -n | head -30
+
+# Installs local-ci's pre-push hook in this clone. It runs make prepush while CI runs on GitHub,
+# and make ci when the repo's CI_MODE is local.
+hooks:
+	@scripts/local-ci install-hook
+
+# What the pre-push hook runs while CI runs on GitHub: go vet, in about a second.
+prepush:
+	go vet ./...
 
 # Print the version that would be injected
 version:
