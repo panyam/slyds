@@ -1,6 +1,6 @@
 .PHONY: build setup-tools install test clean version examples examples-serve gh-pages \
        demo demo-smoke dev-http dev-sse dev-stdio dev-http-auth dev-sse-auth tunnel \
-       cover cover-html cover-func hooks prepush
+       cover cover-html cover-func hooks prepush tag-next
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS := -X github.com/panyam/slyds/cmd.Version=$(VERSION)
@@ -88,6 +88,12 @@ hooks:
 # What the pre-push hook runs while CI runs on GitHub: go vet, in about a second.
 prepush:
 	go vet ./...
+
+# devci runs this after a green run on the default branch, in a worktree detached at that
+# commit. It tags the next patch version without a GitHub release; `dagbump publish` makes the
+# release later. The flags are in dagbump's README, "Staged releases".
+tag-next:
+	go run github.com/panyam/devloop/cmd/dagbump@v0.8.8 release --next-patch --no-github-release --allow-lagging --branch $(LOCAL_CI_BRANCH)
 
 # Print the version that would be injected
 version:
