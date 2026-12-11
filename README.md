@@ -213,6 +213,12 @@ Edit `theme.css` to override base styles. Common overrides:
 
 Each theme defines its slide types in `theme.yaml`. To add a custom type, create a `.html.tmpl` file in your theme's `slides/` directory and register it in `theme.yaml`.
 
+## Development
+
+`make ci` runs all of CI locally (panyam/ci-actions local-ci). `scripts/ci.sh` holds the commands, and `make ci-test` runs the one group. Each job in `.github/workflows/test.yml` sets up tools and runs one `make ci-<group>`. `scripts/local-ci check-workflows` fails on any other `run:` step, so a new CI command goes in `scripts/ci.sh`.
+
+`make hooks` installs local-ci's pre-push hook, which runs `make prepush` (`go vet ./...`). `make tag-next` tags the next patch version after a green run on main, without a GitHub release. `dagbump publish` makes the release, and `release.yml` runs goreleaser on it.
+
 ## License
 
 MIT
