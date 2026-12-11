@@ -1,10 +1,11 @@
 .PHONY: build setup-tools install test clean version examples examples-serve gh-pages \
        demo demo-smoke dev-http dev-sse dev-stdio dev-http-auth dev-sse-auth tunnel \
-       cover cover-html cover-func
+       cover cover-html cover-func hooks prepush tag-next
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 LDFLAGS := -X github.com/panyam/slyds/cmd.Version=$(VERSION)
 REPORT_DIR := tests/reports
+CI_GROUPS := test
 
 # Build the slyds binary
 build:
@@ -69,6 +70,30 @@ cover-func:
 	@mkdir -p $(REPORT_DIR)
 	go test -coverprofile=$(REPORT_DIR)/coverage.out ./... -count=1
 	go tool cover -func=$(REPORT_DIR)/coverage.out | sort -k3 -n | head -30
+
+# CI runs these, on GitHub (one group per job in .github/workflows/test.yml) and locally
+# (panyam/ci-actions local-ci). scripts/ci.sh holds the commands.
+.PHONY: ci $(addprefix ci-,$(CI_GROUPS))
+ci:
+	@./scripts/ci.sh all
+
+$(addprefix ci-,$(CI_GROUPS)):
+	@./scripts/ci.sh $(@:ci-%=%)
+
+# Installs local-ci's pre-push hook in this clone. It runs make prepush while CI runs on GitHub,
+# and make ci when the repo's CI_MODE is local.
+hooks:
+	@scripts/local-ci install-hook
+
+# What the pre-push hook runs while CI runs on GitHub: go vet, in about a second.
+prepush:
+	go vet ./...
+
+# devci runs this after a green run on the default branch, in a worktree detached at that
+# commit. It tags the next patch version without a GitHub release; `dagbump publish` makes the
+# release later. The flags are in dagbump's README, "Staged releases".
+tag-next:
+	go run github.com/panyam/devloop/cmd/dagbump@v0.8.8 release --next-patch --no-github-release --allow-lagging --branch $(LOCAL_CI_BRANCH)
 
 # Print the version that would be injected
 version:
