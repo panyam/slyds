@@ -37,8 +37,8 @@ func TestMCPTokenEnvFallback(t *testing.T) {
 func TestDemoScaffolding(t *testing.T) {
 	root := t.TempDir()
 	configs := []struct {
-		title string
-		theme string
+		title  string
+		theme  string
 		slides int
 	}{
 		{"Getting Started", "default", 3},

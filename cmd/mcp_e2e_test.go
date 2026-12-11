@@ -496,7 +496,9 @@ func TestE2E_SlugOnlyDeckWorkflow(t *testing.T) {
 
 	// 8. Build — should produce valid self-contained HTML.
 	buildRaw := c.ToolCall("build_deck", map[string]any{"deck": "slugonly"})
-	var slugBuild struct{ HTML string `json:"html"` }
+	var slugBuild struct {
+		HTML string `json:"html"`
+	}
 	json.Unmarshal([]byte(buildRaw), &slugBuild)
 	if !strings.Contains(slugBuild.HTML, "<style>") {
 		t.Error("build missing inlined CSS on slug-only deck")
@@ -580,7 +582,9 @@ func TestBuildDeckTool_WithEmitContent(t *testing.T) {
 		t.Fatalf("build_deck error: %s", toolText(result))
 	}
 
-	var parsed struct{ HTML string `json:"html"` }
+	var parsed struct {
+		HTML string `json:"html"`
+	}
 	json.Unmarshal([]byte(toolText(result)), &parsed)
 	if !strings.Contains(parsed.HTML, "<style>") {
 		t.Error("build_deck missing inlined CSS after EmitContent addition")

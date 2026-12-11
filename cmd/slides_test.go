@@ -48,42 +48,6 @@ func setupTestPresentation(t *testing.T) (string, func()) {
 	return presDir, func() { os.Chdir(origDir) }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // TestLsSlidesJSON verifies that the ls command's JSON output (via the
 // slideInfo struct) contains a JSON array with position, file, layout, and
 // title for each slide. This exercises the --json flag on `slyds ls` and
@@ -193,8 +157,3 @@ func TestInsertWithDeprecatedTypeTwoColumn(t *testing.T) {
 		t.Error("two-column type did not map to two-col layout")
 	}
 }
-
-
-
-
-

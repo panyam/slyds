@@ -30,7 +30,6 @@ func LoadThemeConfig(theme string) (*ThemeConfig, error) {
 	return &cfg, nil
 }
 
-
 // TemplateForType returns the template path for a given slide type,
 // or an error if the type is not defined in the theme.
 func (c *ThemeConfig) TemplateForType(slideType string) (string, error) {

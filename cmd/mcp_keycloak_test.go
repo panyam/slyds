@@ -33,14 +33,14 @@ import (
 )
 
 const (
-	defaultKCURL  = "http://localhost:8180"
-	kcRealm       = "slyds-test"
-	kcClientID    = "slyds-confidential"
+	defaultKCURL   = "http://localhost:8180"
+	kcRealm        = "slyds-test"
+	kcClientID     = "slyds-confidential"
 	kcClientSecret = "slyds-test-secret"
-	kcTestUser    = "slyds-testuser"
-	kcTestPass    = "testpassword"
-	kcScopeRead   = "slyds-read"
-	kcScopeWrite  = "slyds-write"
+	kcTestUser     = "slyds-testuser"
+	kcTestPass     = "testpassword"
+	kcScopeRead    = "slyds-read"
+	kcScopeWrite   = "slyds-write"
 )
 
 func kcURL() string {

@@ -86,7 +86,6 @@ var assetRefRe = regexp.MustCompile(`(?:src|href)="([^"]+)"`)
 var speakerNotesRe = regexp.MustCompile(`class="speaker-notes"`)
 var tagStripRe = regexp.MustCompile(`<[^>]+>`)
 
-
 // Check validates the deck for common issues: missing/orphan slides,
 // broken asset references, missing speaker notes, unknown layouts,
 // and estimated talk time. All checks go through DeckFS.

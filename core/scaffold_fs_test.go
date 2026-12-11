@@ -93,9 +93,9 @@ func TestScaffoldDeckAgentMD(t *testing.T) {
 func TestScaffoldDeckWithDarkTheme(t *testing.T) {
 	mfs := templar.NewMemFS()
 	d, err := ScaffoldDeck(mfs, ScaffoldOpts{
-		Title:     "Dark Talk",
+		Title:      "Dark Talk",
 		SlideCount: 3,
-		ThemeName: "dark",
+		ThemeName:  "dark",
 	})
 	if err != nil {
 		t.Fatal(err)

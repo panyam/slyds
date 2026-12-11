@@ -147,7 +147,7 @@ func (d *Deck) GetSlideContent(position int) (string, error) {
 	if position < 1 || position > len(files) {
 		return "", fmt.Errorf("slide %d out of range (have %d slides)", position, len(files))
 	}
-	data, err := d.FS.ReadFile( "slides/"+files[position-1])
+	data, err := d.FS.ReadFile("slides/" + files[position-1])
 	if err != nil {
 		return "", err
 	}
@@ -520,7 +520,7 @@ func ExtractFirstHeading(html string) string {
 // --- Internal helpers ---
 
 func (d *Deck) listSlideFiles() []string {
-	entries, err := d.FS.ReadDir( "slides")
+	entries, err := d.FS.ReadDir("slides")
 	if err != nil {
 		return nil
 	}

@@ -13,13 +13,13 @@ import (
 )
 
 var (
-	slideAfter  int
-	slideType   string
-	slideLayout string
-	insertType  string
-	insertLayout string
-	insertTitle string
-	slotsFileAdd string
+	slideAfter      int
+	slideType       string
+	slideLayout     string
+	insertType      string
+	insertLayout    string
+	insertTitle     string
+	slotsFileAdd    string
 	slotsFileInsert string
 )
 
@@ -255,7 +255,6 @@ after insertion to maintain consistent NN-name.html naming.`,
 	},
 }
 
-
 var slugifyCmd = &cobra.Command{
 	Use:   "slugify [dir]",
 	Short: "Rename all slides to slug-based filenames from their <h1> content",
@@ -289,7 +288,6 @@ Slides without an <h1> or whose slug already matches are left unchanged.`,
 	},
 }
 
-
 func init() {
 	addCmd.Flags().IntVar(&slideAfter, "after", 0, "insert after slide N")
 	addCmd.Flags().StringVar(&slideLayout, "layout", "content", "slide layout: title, content, two-col, section, blank, closing")
@@ -312,14 +310,6 @@ func init() {
 	rootCmd.AddCommand(slugifyCmd)
 }
 
-
-
-
-
-
-
-
-
 // resolveLayoutFlag resolves the layout name from --layout and deprecated --type flags.
 // If --type is set (non-empty), it maps to a layout name and prints a deprecation warning.
 // If both are set, --layout takes precedence.
@@ -333,7 +323,6 @@ func resolveLayoutFlag(layoutFlag, typeFlag string) string {
 	return layoutFlag
 }
 
-
 // readSlotsFile reads a JSON slots file and returns the slot name → HTML map.
 func readSlotsFile(path string) (map[string]string, error) {
 	data, err := os.ReadFile(path)
@@ -346,4 +335,3 @@ func readSlotsFile(path string) (map[string]string, error) {
 	}
 	return m, nil
 }
-

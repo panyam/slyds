@@ -145,5 +145,3 @@ func init() {
 	previewCmd.Flags().IntVarP(&previewPort, "port", "p", 3000, "port to serve on")
 	rootCmd.AddCommand(previewCmd)
 }
-
-

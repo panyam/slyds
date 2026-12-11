@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/spf13/cobra"
 	"github.com/panyam/slyds/core"
+	"github.com/spf13/cobra"
 )
 
 var (
