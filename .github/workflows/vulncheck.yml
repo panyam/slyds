@@ -1,3 +1,4 @@
+# local-ci: github-only. It files issues through the GitHub API, and runs weekly and on release tags.
 name: vulncheck
 
 # Scans for known vulnerabilities weekly and on each tag, and files a P1 issue when the scan
