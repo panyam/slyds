@@ -6,8 +6,13 @@ on:
   pull_request:
     branches: [main]
 
+# Each job sets up tools and runs one `make ci-<group>` from scripts/ci.sh, named after the job.
+# `make ci` runs every group locally (panyam/ci-actions local-ci), and `scripts/local-ci
+# check-workflows`, run by the test group, fails if a step here runs anything else. Jobs skip
+# when the repo's CI_MODE variable is local, except for a PR from a fork.
 jobs:
   test:
+    if: vars.CI_MODE != 'local' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd  # v6.0.2
@@ -16,5 +21,4 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Run tests
-        run: go test ./...
+      - run: make ci-test
