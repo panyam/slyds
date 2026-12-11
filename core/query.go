@@ -133,7 +133,7 @@ func (d *Deck) Query(slideRef, selector string, opts QueryOpts) ([]string, error
 		return nil, err
 	}
 
-	data, err := d.FS.ReadFile( "slides/"+slideFile)
+	data, err := d.FS.ReadFile("slides/" + slideFile)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read slide: %w", err)
 	}
@@ -229,7 +229,7 @@ func (d *Deck) batchQueryAtomic(ops []BatchOperation) error {
 		if st, ok := files[slideFile]; ok {
 			return st.doc, slideFile, nil
 		}
-		raw, err := d.FS.ReadFile( "slides/"+slideFile)
+		raw, err := d.FS.ReadFile("slides/" + slideFile)
 		if err != nil {
 			return nil, "", err
 		}

@@ -430,9 +430,9 @@ func TestE2E_PreviewContainsBridge(t *testing.T) {
 	html := c.ReadResource("ui://slyds/decks/deck/preview")
 
 	checks := map[string]string{
-		"mcpkit:app-bridge":   "bridge sentinel",
-		"MCPAppConfig":        "bridge config object",
-		`"slyds"`:             "app name in config",
+		"mcpkit:app-bridge": "bridge sentinel",
+		"MCPAppConfig":      "bridge config object",
+		`"slyds"`:           "app name in config",
 	}
 	for marker, desc := range checks {
 		if !strings.Contains(html, marker) {
@@ -467,12 +467,12 @@ func TestE2E_PreviewContainsAppJS(t *testing.T) {
 	html := c.ReadResource("ui://slyds/decks/deck/preview")
 
 	checks := map[string]string{
-		"onlisttools":   "app-side tool listing",
-		"oncalltool":    "app-side tool handler",
-		"next_slide":    "next slide navigation tool",
-		"goto_slide":    "goto slide navigation tool",
+		"onlisttools":       "app-side tool listing",
+		"oncalltool":        "app-side tool handler",
+		"next_slide":        "next slide navigation tool",
+		"goto_slide":        "goto slide navigation tool",
 		"get_current_slide": "current slide query tool",
-		"toolresult":    "live edit event listener",
+		"toolresult":        "live edit event listener",
 	}
 	for marker, desc := range checks {
 		if !strings.Contains(html, marker) {

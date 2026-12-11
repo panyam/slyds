@@ -116,7 +116,6 @@ func resolveDeckRoot(flagValue string) string {
 	return "."
 }
 
-
 // maskToken returns a redacted version of a token.
 func maskToken(token string) string {
 	if len(token) <= 4 {

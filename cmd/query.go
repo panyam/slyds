@@ -12,14 +12,14 @@ import (
 
 var (
 	qHTML    bool
-	qAttr   string
-	qCount  bool
-	qSet    string
+	qAttr    string
+	qCount   bool
+	qSet     string
 	qSetHTML string
-	qAppend string
+	qAppend  string
 	qSetAttr string
-	qRemove bool
-	qAll    bool
+	qRemove  bool
+	qAll     bool
 
 	queryBatchPath     string
 	queryBatchAtomic   bool

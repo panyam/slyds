@@ -11,7 +11,8 @@ import (
 // embedded assets/skills/ directory — no template rendering needed.
 //
 // Each subdirectory in skills/ becomes a skill:
-//   assets/skills/preview/SKILL.md → .claude/skills/preview/SKILL.md
+//
+//	assets/skills/preview/SKILL.md → .claude/skills/preview/SKILL.md
 func writeSkillsFS(fsys templar.WritableFS) error {
 	entries, err := fs.ReadDir(SkillsFS, "skills")
 	if err != nil {

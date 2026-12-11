@@ -289,4 +289,3 @@ func writeAgentMDFS(fsys templar.WritableFS, m Manifest) error {
 	}
 	return fsys.WriteFile("AGENT.md", []byte(content), 0644)
 }
-

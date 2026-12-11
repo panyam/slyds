@@ -39,8 +39,8 @@ type SlideDescription struct {
 	Title    string `yaml:"title" json:"title"`
 	Words    int    `yaml:"words" json:"words"`
 	HasNotes bool   `yaml:"has_notes" json:"has_notes"`
-	Images  int    `yaml:"images" json:"images"`
-	Version string `yaml:"version" json:"version"`
+	Images   int    `yaml:"images" json:"images"`
+	Version  string `yaml:"version" json:"version"`
 }
 
 var descTagRe = regexp.MustCompile(`<[^>]+>`)

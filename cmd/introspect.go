@@ -15,44 +15,44 @@ const IntrospectSchemaVersion = "1"
 
 // IntrospectDocument is the machine-readable output of `slyds introspect`.
 type IntrospectDocument struct {
-	Version         string `json:"version"`
-	SchemaVersion   string `json:"schema_version"`
-	RootResolution  string `json:"root_resolution"`
-	Deck            *DeckContext `json:"deck,omitempty"`
-	Layouts         []IntrospectLayout `json:"layouts"`
-	ThemesBuiltin   []string           `json:"themes_builtin"`
-	ThemesExternal  []string           `json:"themes_external,omitempty"`
-	Commands        []AgentCommandInfo `json:"commands"`
+	Version        string             `json:"version"`
+	SchemaVersion  string             `json:"schema_version"`
+	RootResolution string             `json:"root_resolution"`
+	Deck           *DeckContext       `json:"deck,omitempty"`
+	Layouts        []IntrospectLayout `json:"layouts"`
+	ThemesBuiltin  []string           `json:"themes_builtin"`
+	ThemesExternal []string           `json:"themes_external,omitempty"`
+	Commands       []AgentCommandInfo `json:"commands"`
 }
 
 // DeckContext is present when introspect runs inside or below a deck directory.
 type DeckContext struct {
-	Root         string `json:"root"`
-	ResolvedFrom string `json:"resolved_from"`
+	Root         string              `json:"root"`
+	ResolvedFrom string              `json:"resolved_from"`
 	Manifest     *IntrospectManifest `json:"manifest,omitempty"`
 }
 
 // IntrospectManifest summarizes .slyds.yaml when present.
 type IntrospectManifest struct {
-	Theme       string `json:"theme"`
-	Title       string `json:"title"`
-	HasSources  bool   `json:"has_sources"`
-	ModulesDir  string `json:"modules_dir,omitempty"`
+	Theme      string `json:"theme"`
+	Title      string `json:"title"`
+	HasSources bool   `json:"has_sources"`
+	ModulesDir string `json:"modules_dir,omitempty"`
 }
 
 // IntrospectLayout is one structural layout with slot names for agent targeting.
 type IntrospectLayout struct {
-	Name        string   `json:"name"`
-	Description string   `json:"description"`
-	Slots       []string `json:"slots"`
-	SlotSelector string  `json:"slot_selector_pattern"`
+	Name         string   `json:"name"`
+	Description  string   `json:"description"`
+	Slots        []string `json:"slots"`
+	SlotSelector string   `json:"slot_selector_pattern"`
 }
 
 // AgentCommandInfo describes a CLI entry point agents should use.
 type AgentCommandInfo struct {
-	Name        string   `json:"name"`
-	Synopsis    string   `json:"synopsis"`
-	Example     string   `json:"example"`
+	Name     string `json:"name"`
+	Synopsis string `json:"synopsis"`
+	Example  string `json:"example"`
 }
 
 var introspectCmd = &cobra.Command{
@@ -110,10 +110,10 @@ func buildIntrospectDocument(dir string) (*IntrospectDocument, error) {
 	for _, name := range names {
 		e := reg.Layouts[name]
 		doc.Layouts = append(doc.Layouts, IntrospectLayout{
-			Name:           name,
-			Description:    e.Description,
-			Slots:          append([]string(nil), e.Slots...),
-			SlotSelector:   `[data-slot="NAME"] — replace NAME with a slot from "slots"`,
+			Name:         name,
+			Description:  e.Description,
+			Slots:        append([]string(nil), e.Slots...),
+			SlotSelector: `[data-slot="NAME"] — replace NAME with a slot from "slots"`,
 		})
 	}
 

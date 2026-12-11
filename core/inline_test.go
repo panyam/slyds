@@ -311,7 +311,7 @@ func TestInlineCSSRewritesURLRefs(t *testing.T) {
 	cssContent := `.hero { background: url('images/bg.jpg') center/cover; }`
 	html := `<html><head><link rel="stylesheet" href="theme.css"></head></html>`
 	result, err := inlineDeck(t, html, map[string][]byte{
-		"theme.css":      []byte(cssContent),
+		"theme.css":     []byte(cssContent),
 		"images/bg.jpg": pngData,
 	})
 	if err != nil {

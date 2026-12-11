@@ -181,8 +181,8 @@ func TestResolveType(t *testing.T) {
 		{"closing", "closing", true},
 		{"two-column", "two-col", true},
 		{"section", "section", true},
-		{"two-col", "two-col", true},   // layout name directly
-		{"blank", "blank", true},       // layout name directly
+		{"two-col", "two-col", true}, // layout name directly
+		{"blank", "blank", true},     // layout name directly
 		{"nonexistent", "nonexistent", false},
 	}
 	for _, tt := range tests {

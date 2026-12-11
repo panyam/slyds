@@ -272,8 +272,8 @@ func TestMultipleInserts(t *testing.T) {
 
 	d, _ := OpenDeck(mfs)
 
-	d.AddSlide(1, "b.html", "B")  // insert at beginning
-	d.AddSlide(3, "c.html", "C")  // append at end
+	d.AddSlide(1, "b.html", "B") // insert at beginning
+	d.AddSlide(3, "c.html", "C") // append at end
 
 	count, _ := d.SlideCount()
 	if count != 3 {
