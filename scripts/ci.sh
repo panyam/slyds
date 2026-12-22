@@ -43,6 +43,7 @@ step() {
 
 group_test() {
   step check-workflows scripts/local-ci check-workflows
+  step check-binaries scripts/local-ci check-binaries
   # The Keycloak interop tests (TestKC_) skip when Keycloak isn't reachable, as on GitHub. An
   # unreachable KEYCLOAK_URL keeps a shared Keycloak on :8180 out of this run; make testkcl-auto
   # runs them against a Keycloak of their own.
