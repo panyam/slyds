@@ -18,7 +18,7 @@ import (
 type MCPAuthConfig struct {
 	JWKSURL  string // JWKS endpoint for JWT validation
 	Issuer   string // Expected JWT issuer
-	Audience string // Expected JWT audience (defaults to server URL)
+	Audience string // Expected JWT audience; ServerOptions sets it to serverURL() when empty
 	Scopes   string // Comma-separated required scopes
 
 	validator *auth.JWTValidator
@@ -28,7 +28,7 @@ type MCPAuthConfig struct {
 func (c *MCPAuthConfig) AddFlags(cmd *cobra.Command) {
 	cmd.Flags().StringVar(&c.JWKSURL, "jwks-url", "", "JWKS endpoint for JWT validation (enables OAuth auth)")
 	cmd.Flags().StringVar(&c.Issuer, "issuer", "", "Expected JWT issuer")
-	cmd.Flags().StringVar(&c.Audience, "audience", "", "Expected JWT audience (defaults to server URL)")
+	cmd.Flags().StringVar(&c.Audience, "audience", "", "Expected JWT audience (default: --public-url, or http://<--listen>)")
 	cmd.Flags().StringVar(&c.Scopes, "scopes", "", "Required scopes (comma-separated, e.g. 'slyds:read,slyds:write')")
 }
 
@@ -53,10 +53,14 @@ func (c *MCPAuthConfig) ScopeList() []string {
 }
 
 // ServerOptions returns mcpkit server options for auth. Returns nil if
-// auth is not enabled, allowing callers to append unconditionally.
+// auth is not enabled, allowing callers to append unconditionally. An empty
+// Audience becomes the server URL, so a token issued for another API is refused.
 func (c *MCPAuthConfig) ServerOptions() []server.Option {
 	if !c.IsEnabled() {
 		return nil
+	}
+	if c.Audience == "" {
+		c.Audience = serverURL()
 	}
 	c.validator = auth.NewJWTValidator(auth.JWTConfig{
 		JWKSURL:        c.JWKSURL,
@@ -123,6 +127,15 @@ func RequireWriteScope(ctx mcpcore.ToolContext) error {
 	return auth.RequireScope(ctx, WriteScope)
 }
 
+// serverURL is the URL clients call: --public-url, or the listen address. The
+// PRM document gives it as the resource, and it's the default token audience.
+func serverURL() string {
+	if mcpPublicURL != "" {
+		return mcpPublicURL
+	}
+	return "http://" + mcpListen
+}
+
 // BuildMCPMux creates an http.ServeMux with the MCP handler at / and
 // optionally mounts PRM endpoints for OAuth discovery. Shared by
 // both slyds mcp and slyds mcp-proto.
@@ -133,11 +146,7 @@ func RequireWriteScope(ctx mcpcore.ToolContext) error {
 func BuildMCPMux(mcpHandler http.Handler, authCfg *MCPAuthConfig) *http.ServeMux {
 	mux := http.NewServeMux()
 	if authCfg != nil && authCfg.IsEnabled() {
-		resourceURI := fmt.Sprintf("http://%s", mcpListen)
-		if mcpPublicURL != "" {
-			resourceURI = mcpPublicURL
-		}
-		authCfg.MountPRM(mux, resourceURI, "/mcp")
+		authCfg.MountPRM(mux, serverURL(), "/mcp")
 	} else {
 		// Explicitly return 404 for OAuth well-known paths so MCP clients
 		// don't fall through to the transport handler (which returns 401,

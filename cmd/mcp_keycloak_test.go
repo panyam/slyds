@@ -39,6 +39,7 @@ const (
 	kcClientSecret = "slyds-test-secret"
 	kcTestUser     = "slyds-testuser"
 	kcTestPass     = "testpassword"
+	kcAudience    = "http://127.0.0.1:8274" // slyds' default, from the realm's audience mappers
 	kcScopeRead    = "slyds-read"
 	kcScopeWrite   = "slyds-write"
 )
@@ -159,6 +160,7 @@ func newKCSlydsEnv(t *testing.T) *kcSlydsEnv {
 	validator := auth.NewJWTValidator(auth.JWTConfig{
 		JWKSURL:             cfg.JWKSURI,
 		Issuer:              cfg.Issuer,
+		Audience:            kcAudience,
 		ResourceMetadataURL: ts.URL + "/.well-known/oauth-protected-resource/mcp",
 		AllScopes:           []string{kcScopeRead, kcScopeWrite},
 	})

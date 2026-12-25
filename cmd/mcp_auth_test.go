@@ -12,6 +12,7 @@ import (
 	mcpcore "github.com/panyam/mcpkit/core"
 	"github.com/panyam/mcpkit/server"
 	"github.com/panyam/mcpkit/testutil"
+	oatest "github.com/panyam/oneauth/testutil"
 	"github.com/panyam/slyds/core"
 )
 
@@ -235,5 +236,44 @@ func TestE2E_PRMEndpoint(t *testing.T) {
 	}
 	if prm["resource"] != "https://mcp.example.com" {
 		t.Errorf("PRM resource = %v", prm["resource"])
+	}
+}
+
+// TestE2E_AudienceDefault runs a server configured by flags alone against real
+// signed tokens. Without --audience, only a token for the server URL gets in.
+func TestE2E_AudienceDefault(t *testing.T) {
+	const other = "https://billing.example.com"
+	as := oatest.NewTestAuthServer(t)
+	for _, tc := range []struct {
+		name, listen, publicURL, audience string
+		accepted                          string
+	}{
+		{"listen address", "127.0.0.1:8274", "", "", "http://127.0.0.1:8274"},
+		{"public URL", "127.0.0.1:8274", "https://slides.example.com", "", "https://slides.example.com"},
+		{"explicit audience", "127.0.0.1:8274", "https://slides.example.com", "slyds", "slyds"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			oldListen, oldPublic := mcpListen, mcpPublicURL
+			t.Cleanup(func() { mcpListen, mcpPublicURL = oldListen, oldPublic })
+			mcpListen, mcpPublicURL = tc.listen, tc.publicURL
+
+			cfg := MCPAuthConfig{JWKSURL: as.JWKSURL(), Issuer: as.URL(), Audience: tc.audience}
+			srv := server.NewServer(mcpcore.ServerInfo{Name: "t", Version: "1"}, cfg.ServerOptions()...)
+			for aud, want := range map[any]bool{tc.accepted: true, other: false, nil: false} {
+				claims := map[string]any{"sub": "alice"}
+				if aud != nil {
+					claims["aud"] = aud
+				}
+				token, err := as.MintTokenWithClaims(claims)
+				if err != nil {
+					t.Fatal(err)
+				}
+				r := httptest.NewRequest("POST", "/mcp", nil)
+				r.Header.Set("Authorization", "Bearer "+token)
+				if _, err := srv.CheckAuth(r); (err == nil) != want {
+					t.Errorf("aud %v: err = %v, want accepted = %v", aud, err, want)
+				}
+			}
+		})
 	}
 }
