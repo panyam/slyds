@@ -34,7 +34,7 @@ module three minor versions back. See [proto/README.md](proto/README.md).
 ## Project Conventions
 
 - **grpc**: none
-- **go-toolchain-floor**: 1.26.6 (raised above mcpkit's 1.26.5 floor to clear six reachable stdlib advisories)
+- **go-toolchain-floor**: 1.27.5 (clears the reachable stdlib advisories in 1.27.4)
 - **replace-pattern**: locallinks
 - **frontend**: vanilla
 - **proto-build**: none in the Go build. `proto/` is parked design source; buf config remains for a future regen (see [proto/README.md](proto/README.md))

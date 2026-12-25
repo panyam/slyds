@@ -68,8 +68,8 @@ All Deck I/O goes through `templar.WritableFS` (v0.1.2). No `os.*`/`filepath.*` 
 | servicekit | v0.1.5 | HTTP helpers, memory event store |
 | oneauth | v0.1.37 | JWT + OAuth discovery, indirect via mcpkit/ext/auth |
 
-Go toolchain floor is **1.26.6**, the same as mcpkit's floor. It clears
-the reachable stdlib advisories that 1.26.5 still carries.
+Go toolchain floor is **1.27.5**. Raise it when the vulncheck workflow reports a standard library
+advisory: `go.mod`'s `go` line picks the Go version for CI and the release binaries.
 
 See [Stackfile.md](Stackfile.md) for full dependency list.
 
