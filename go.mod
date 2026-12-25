@@ -8,6 +8,7 @@ require (
 	github.com/panyam/mcpkit/ext/auth v0.8.40
 	github.com/panyam/mcpkit/ext/tasks v0.8.40
 	github.com/panyam/mcpkit/ext/ui v0.8.40
+	github.com/panyam/oneauth v0.4.1
 	github.com/panyam/servicekit v0.2.10
 	github.com/panyam/templar v0.1.5
 	github.com/spf13/cobra v1.10.2
@@ -27,7 +28,6 @@ require (
 	github.com/invopop/jsonschema v0.14.0 // indirect
 	github.com/panyam/gocurrent v0.1.5 // indirect
 	github.com/panyam/goutils v0.1.17 // indirect
-	github.com/panyam/oneauth v0.4.1 // indirect
 	github.com/pb33f/ordered-map/v2 v2.3.1 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/spf13/pflag v1.0.10 // indirect

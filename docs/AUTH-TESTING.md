@@ -77,6 +77,11 @@ slyds mcp --deck-root /tmp/slyds-demo/ \
   --verbose
 ```
 
+slyds checks that each token's `aud` claim is its own URL: `--public-url`, or `http://<--listen>`.
+Keycloak puts no such audience in tokens by default. This realm adds one with an audience mapper on
+each client, for the default listen address. On another address, pass
+`--audience http://127.0.0.1:8274`. In your own realm, add a mapper with your server's URL.
+
 ### 3a: No token → 401 with PRM discovery
 ```bash
 curl -s -D - -o /dev/null -X POST http://127.0.0.1:8274/mcp \
@@ -265,6 +270,7 @@ make downkcl    # stop Keycloak
 | Confidential client | `slyds-confidential` / secret: `slyds-test-secret` |
 | Public client (PKCE) | `slyds-public` (no secret) |
 | Test user | `slyds-testuser` / `testpassword` |
+| Token audience | `http://127.0.0.1:8274` |
 | Scopes | `slyds-read`, `slyds-write`, `offline_access` |
 | Config file | `tests/keycloak/realm.json` |
 

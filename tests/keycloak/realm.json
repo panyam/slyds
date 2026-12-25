@@ -40,6 +40,16 @@
             "access.token.claim": "true",
             "jsonType.label": "String"
           }
+        },
+        {
+          "name": "slyds-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "http://127.0.0.1:8274",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
         }
       ]
     },
@@ -55,7 +65,19 @@
       "attributes": {
         "pkce.code.challenge.method": "S256"
       },
-      "redirectUris": ["http://localhost:*", "http://127.0.0.1:*"]
+      "redirectUris": ["http://localhost:*", "http://127.0.0.1:*"],
+      "protocolMappers": [
+        {
+          "name": "slyds-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "http://127.0.0.1:8274",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
     }
   ],
   "clientScopes": [
